@@ -152,7 +152,7 @@ def build_pdf():
          Paragraph("<b>Bimestre:</b> Primer Bimestre (B1)", table_cell_style)],
         [Paragraph("<b>Tema:</b> Módulo Integral de Autenticación y Seguridad", table_cell_style),
          Paragraph("<b>Caso de Estudio:</b> Mantenimiento Automotriz", table_cell_style)],
-        [Paragraph("<b>Estudiante:</b> Josué (Desarrollador)", table_cell_style),
+        [Paragraph("<b>Estudiante:</b> Josué Lucas &bull; <b>Paralelo:</b> 3BM", table_cell_style),
          Paragraph("<b>Tecnología:</b> ASP.NET Core MVC &bull; SQL Server", table_cell_style)]
     ]
     t_meta = Table(meta_data, colWidths=[250, 254])
