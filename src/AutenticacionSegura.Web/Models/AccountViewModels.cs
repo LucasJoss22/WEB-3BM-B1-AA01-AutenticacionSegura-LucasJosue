@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AutenticacionSegura.Web.Models;
 
+
 public class RegisterViewModel
 {
     [Required(ErrorMessage = "El nombre completo es obligatorio.")]

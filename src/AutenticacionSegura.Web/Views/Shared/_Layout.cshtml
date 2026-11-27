@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @using AutenticacionSegura.Data.Entities
 @using AutenticacionSegura.Data.Seeding
 @inject SignInManager<ApplicationUser> SignInManager
@@ -9,55 +9,58 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Mantenimiento Automotriz</title>
+    <title>@ViewData["Title"] - AutoServicio Cordillera</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <style>
-        .navbar-custom {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        body {
+            background-color: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #374151;
         }
-        .brand-icon {
-            color: #38bdf8;
+        .navbar-main {
+            background-color: #1e3a5f;
         }
-        .badge-role-admin {
-            background-color: #ef4444;
-            color: #fff;
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
-        .badge-role-client {
-            background-color: #0284c7;
-            color: #fff;
+        .nav-link {
+            font-weight: 500;
         }
-        .footer-custom {
-            background-color: #0f172a;
-            color: #94a3b8;
+        .card {
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .footer-main {
+            background-color: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
         }
     </style>
 </head>
-<body class="d-flex flex-column min-vh-100 bg-light">
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm py-2">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-main py-2 shadow-sm">
             <div class="container">
-                <a class="navbar-brand d-flex align-items-center fw-bold text-white" asp-controller="Home" asp-action="Index">
-                    <i class="bi bi-car-front-fill brand-icon fs-3 me-2"></i>
-                    <span>Taller Automotriz <small class="text-info fs-6 fw-normal">| Seguridad AA01</small></span>
+                <a class="navbar-brand d-flex align-items-center text-white" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-wrench-adjustable-circle me-2 text-warning fs-4"></i>
+                    <span>AutoServicio <span class="text-warning">Cordillera</span></span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
-                        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="collapse navbar-collapse" id="navbarMain">
+                <div class="collapse navbar-collapse" id="navContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link text-white-50 hover-light" asp-controller="Home" asp-action="Index">
-                                <i class="bi bi-house-door me-1"></i> Inicio
-                            </a>
+                            <a class="nav-link text-white-50" asp-controller="Home" asp-action="Index">Inicio</a>
                         </li>
                         @if (User.IsInRole(DbInitializer.RoleAdmin))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-warning fw-semibold" asp-controller="Admin" asp-action="Index">
-                                    <i class="bi bi-shield-lock-fill me-1"></i> Gestión de Usuarios
+                                <a class="nav-link text-warning" asp-controller="Admin" asp-action="Index">
+                                    <i class="bi bi-people me-1"></i> Administración de Usuarios
                                 </a>
                             </li>
                         }
@@ -66,38 +69,38 @@
                     <ul class="navbar-nav ms-auto align-items-lg-center">
                         @if (SignInManager.IsSignedIn(User))
                         {
-                            var user = await UserManager.GetUserAsync(User);
-                            var isRoleAdmin = User.IsInRole(DbInitializer.RoleAdmin);
+                            var currentUser = await UserManager.GetUserAsync(User);
+                            var isAdmin = User.IsInRole(DbInitializer.RoleAdmin);
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-white d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="bi bi-person-circle fs-5 me-1"></i>
-                                    <span class="me-2">@(user?.NombreCompleto ?? User.Identity?.Name)</span>
-                                    <span class="badge @(isRoleAdmin ? "badge-role-admin" : "badge-role-client")">
-                                        @(isRoleAdmin ? "Administrador" : "Cliente")
+                                <a class="nav-link dropdown-toggle text-white d-flex align-items-center" href="#" id="userMenu" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-person-circle fs-5 me-2"></i>
+                                    <span>@(currentUser?.NombreCompleto ?? User.Identity?.Name)</span>
+                                    <span class="badge ms-2 @(isAdmin ? "bg-danger" : "bg-primary")">
+                                        @(isAdmin ? "Admin" : "Cliente")
                                     </span>
                                 </a>
-                                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="userDropdown">
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userMenu">
                                     <li>
-                                        <div class="px-3 py-1 text-muted small border-bottom mb-1">
-                                            <i class="bi bi-envelope me-1"></i> @User.Identity?.Name
+                                        <div class="dropdown-header text-muted small">
+                                            @User.Identity?.Name
                                         </div>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" asp-controller="Account" asp-action="Profile">
-                                            <i class="bi bi-person-badge me-2 text-primary"></i> Mi Perfil
+                                            <i class="bi bi-person me-2"></i> Mi Perfil
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">
-                                            <i class="bi bi-key me-2 text-warning"></i> Cambiar Contraseña
+                                            <i class="bi bi-key me-2"></i> Cambiar Contraseña
                                         </a>
                                     </li>
-                                    @if (isRoleAdmin)
+                                    @if (isAdmin)
                                     {
                                         <li><hr class="dropdown-divider"></li>
                                         <li>
-                                            <a class="dropdown-item text-danger" asp-controller="Admin" asp-action="Index">
-                                                <i class="bi bi-gear-fill me-2"></i> Panel de Usuarios
+                                            <a class="dropdown-item" asp-controller="Admin" asp-action="Index">
+                                                <i class="bi bi-shield-check me-2"></i> Gestión de Cuentas
                                             </a>
                                         </li>
                                     }
@@ -117,12 +120,12 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-white-50" asp-controller="Account" asp-action="Login">
-                                    <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar Sesión
+                                    Iniciar Sesión
                                 </a>
                             </li>
                             <li class="nav-item ms-lg-2">
-                                <a class="btn btn-outline-info btn-sm px-3 text-white" asp-controller="Account" asp-action="Register">
-                                    <i class="bi bi-person-plus me-1"></i> Registrarse
+                                <a class="btn btn-warning btn-sm px-3 text-dark fw-bold" asp-controller="Account" asp-action="Register">
+                                    Registrarse
                                 </a>
                             </li>
                         }
@@ -135,23 +138,23 @@
     <div class="container my-4 flex-grow-1">
         @if (TempData["SuccessMessage"] != null)
         {
-            <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
-                <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-1"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         }
         @if (TempData["ErrorMessage"] != null)
         {
-            <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-1"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         }
         @if (TempData["InfoMessage"] != null)
         {
-            <div class="alert alert-info alert-dismissible fade show shadow-sm" role="alert">
-                <i class="bi bi-info-circle-fill me-2"></i> @TempData["InfoMessage"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                <i class="bi bi-info-circle me-1"></i> @TempData["InfoMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         }
 
@@ -160,13 +163,13 @@
         </main>
     </div>
 
-    <footer class="footer-custom py-3 mt-auto">
-        <div class="container text-center small">
+    <footer class="footer-main py-3 mt-auto">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center small">
             <div>
-                <strong>Instituto Superior Tecnológico Cordillera</strong> - Carrera de Desarrollo de Software
+                <strong>AutoServicio Cordillera</strong> &copy; @DateTime.UtcNow.Year - Sistema de Mantenimiento Automotriz
             </div>
-            <div class="text-white-50 mt-1">
-                Programación Web I | AA01: Módulo Integral de Autenticación y Seguridad
+            <div class="text-muted">
+                Programación Web I &bull; AA01 - Módulo de Autenticación
             </div>
         </div>
     </footer>

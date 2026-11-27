@@ -67,43 +67,39 @@ public class EmailService : IEmailService
 
     public async Task<ServiceResult> SendPasswordResetEmailAsync(string toEmail, string nombreUsuario, string resetUrl)
     {
-        string subject = "Restablecimiento de contraseña - Sistema de Mantenimiento Automotriz";
+        string subject = "Restablecer contraseña - AutoServicio Cordillera";
         string htmlBody = $@"
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset='utf-8'>
     <style>
-        body {{ font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; }}
-        .card {{ max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; }}
-        .header {{ background-color: #0d6efd; color: #ffffff; padding: 24px; text-align: center; }}
-        .header h1 {{ margin: 0; font-size: 22px; font-weight: 600; }}
-        .body {{ padding: 30px; color: #333333; line-height: 1.6; }}
-        .btn {{ display: inline-block; background-color: #0d6efd; color: #ffffff !important; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 20px 0; }}
-        .footer {{ background: #f8f9fa; padding: 15px; text-align: center; font-size: 12px; color: #6c757d; border-top: 1px solid #dee2e6; }}
-        .warning {{ background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 12px; border-radius: 6px; font-size: 13px; margin-top: 15px; }}
+        body {{ font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f5f7; margin: 0; padding: 20px; }}
+        .card {{ max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 6px; border: 1px solid #e1e4e8; overflow: hidden; }}
+        .header {{ background-color: #1e3a5f; color: #ffffff; padding: 20px; text-align: center; }}
+        .header h2 {{ margin: 0; font-size: 20px; }}
+        .body {{ padding: 25px; color: #333333; line-height: 1.5; font-size: 14px; }}
+        .btn {{ display: inline-block; background-color: #1e3a5f; color: #ffffff !important; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; margin: 15px 0; }}
+        .footer {{ background: #fafbfc; padding: 15px; text-align: center; font-size: 11px; color: #6a737d; border-top: 1px solid #e1e4e8; }}
+        .note {{ font-size: 12px; color: #6a737d; margin-top: 15px; }}
     </style>
 </head>
 <body>
     <div class='card'>
         <div class='header'>
-            <h1>Mantenimiento Automotriz</h1>
-            <p style='margin: 5px 0 0 0; font-size: 14px;'>Módulo Integral de Seguridad e Identidad</p>
+            <h2>AutoServicio Cordillera</h2>
         </div>
         <div class='body'>
-            <p>Hola, <strong>{System.Net.WebUtility.HtmlEncode(nombreUsuario)}</strong>:</p>
-            <p>Hemos recibido una solicitud para restablecer la contraseña de su cuenta asociada a este correo electrónico.</p>
+            <p>Hola <strong>{System.Net.WebUtility.HtmlEncode(nombreUsuario)}</strong>,</p>
+            <p>Hemos recibido una solicitud para restablecer la contraseña de tu cuenta en el sistema de taller.</p>
             <p style='text-align: center;'>
-                <a href='{resetUrl}' class='btn'>Restablecer mi Contraseña</a>
+                <a href='{resetUrl}' class='btn'>Cambiar mi contraseña</a>
             </p>
-            <p style='font-size: 13px; color: #666;'>Si el botón no funciona, copie y pegue el siguiente enlace en su navegador:</p>
-            <p style='word-break: break-all; font-size: 12px; background: #f8f9fa; padding: 8px; border-radius: 4px;'><a href='{resetUrl}'>{resetUrl}</a></p>
-            <div class='warning'>
-                <strong>Importante:</strong> Este enlace tiene un tiempo de caducidad y se invalidará automáticamente una vez utilizado. Si usted no solicitó este cambio, ignore este mensaje.
-            </div>
+            <p class='note'>Si no solicitaste este cambio, puedes ignorar este correo de forma segura. El enlace caducará automáticamente.</p>
+            <p class='note' style='word-break: break-all;'>Enlace directo: <br><a href='{resetUrl}'>{resetUrl}</a></p>
         </div>
         <div class='footer'>
-            &copy; {DateTime.UtcNow.Year} Taller Mecánico &amp; Concesionario Automotriz - AA01 Seguridad Web.
+            &copy; {DateTime.UtcNow.Year} AutoServicio Cordillera &bull; Taller Automotriz
         </div>
     </div>
 </body>
