@@ -1,0 +1,130 @@
+@model AutenticacionSegura.Web.Models.AdminIndexViewModel
+@{
+    ViewData["Title"] = "Panel de Administración de Usuarios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+    <div>
+        <h2 class="fw-bold mb-0 text-dark">
+            <i class="bi bi-shield-lock-fill text-danger me-2"></i>Gestión de Usuarios y Roles
+        </h2>
+        <span class="text-muted small">Control de acceso, cambio de privilegios y activación de cuentas</span>
+    </div>
+    <span class="badge bg-danger fs-6 px-3 py-2">
+        <i class="bi bi-person-gear me-1"></i> Área Exclusiva de Administrador
+    </span>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3 mb-4">
+    <div class="card-header bg-dark text-white py-3">
+        <h5 class="mb-0 fw-semibold"><i class="bi bi-people-fill me-2"></i>Usuarios Registrados en el Sistema</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3">Usuario</th>
+                        <th>Correo Electrónico</th>
+                        <th>Rol Actual</th>
+                        <th>Estado Cuenta</th>
+                        <th>Bloqueo Temporal</th>
+                        <th>Fecha Registro</th>
+                        <th class="text-end pe-3">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        var isAdmin = user.Roles.Contains("Administrador");
+                        <tr>
+                            <td class="ps-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle me-2 bg-light text-primary border rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                                        <i class="bi @(isAdmin ? "bi-person-gear text-danger" : "bi-person") fs-5"></i>
+                                    </div>
+                                    <span class="fw-semibold">@user.NombreCompleto</span>
+                                </div>
+                            </td>
+                            <td>
+                                <code>@user.Email</code>
+                            </td>
+                            <td>
+                                @if (isAdmin)
+                                {
+                                    <span class="badge bg-danger"><i class="bi bi-shield-fill-check me-1"></i>Administrador</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info text-dark"><i class="bi bi-person me-1"></i>Cliente</span>
+                                }
+                            </td>
+                            <td>
+                                @if (user.EstaActivo)
+                                {
+                                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Activa</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary"><i class="bi bi-slash-circle me-1"></i>Deshabilitada</span>
+                                }
+                            </td>
+                            <td>
+                                @if (user.IsLockedOut)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-lock-fill me-1"></i>Bloqueada hasta @user.LockoutEnd?.ToLocalTime().ToString("HH:mm")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Sin bloqueo</span>
+                                }
+                            </td>
+                            <td class="small text-muted">
+                                @user.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                            </td>
+                            <td class="text-end pe-3">
+                                <div class="d-inline-flex gap-2">
+                                    <!-- Botón / Formulario Cambiar Rol -->
+                                    <form asp-action="ChangeRole" method="post" class="d-inline" onsubmit="return confirm('¿Confirma que desea modificar el rol de este usuario?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="UserId" value="@user.Id" />
+                                        <input type="hidden" name="NewRole" value="@(isAdmin ? "Cliente" : "Administrador")" />
+                                        <button type="submit" class="btn btn-sm @(isAdmin ? "btn-outline-info" : "btn-outline-danger")" title="Cambiar Rol">
+                                            <i class="bi bi-arrow-left-right me-1"></i>Asignar @(isAdmin ? "Cliente" : "Admin")
+                                        </button>
+                                    </form>
+
+                                    <!-- Botón / Formulario Habilitar/Deshabilitar -->
+                                    <form asp-action="ToggleStatus" method="post" class="d-inline" onsubmit="return confirm('¿Confirma que desea cambiar el estado de activación de este usuario?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="UserId" value="@user.Id" />
+                                        <button type="submit" class="btn btn-sm @(user.EstaActivo ? "btn-outline-secondary" : "btn-outline-success")">
+                                            @if (user.EstaActivo)
+                                            {
+                                                <i class="bi bi-slash-circle me-1"></i><span>Deshabilitar</span>
+                                            }
+                                            else
+                                            {
+                                                <i class="bi bi-check-circle me-1"></i><span>Habilitar</span>
+                                            }
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-secondary small">
+    <h6 class="fw-bold mb-1"><i class="bi bi-shield-check me-1"></i> Reglas de Seguridad en Servidor:</h6>
+    <ul class="mb-0">
+        <li><strong>Protección del último Administrador:</strong> El sistema impide que el único Administrador activo sea deshabilitado o degradado a Cliente.</li>
+        <li><strong>Invalidación Inmediata:</strong> Al deshabilitar una cuenta o alterar roles, se actualiza el <code>SecurityStamp</code> del usuario para refrescar la seguridad en su siguiente petición.</li>
+    </ul>
+</div>

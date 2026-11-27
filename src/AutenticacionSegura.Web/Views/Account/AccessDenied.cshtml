@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="row justify-content-center my-5">
+    <div class="col-md-7 col-lg-6 text-center">
+        <div class="card shadow-sm border-0 rounded-4 p-4">
+            <div class="card-body">
+                <div class="text-danger mb-3">
+                    <i class="bi bi-shield-x" style="font-size: 5rem;"></i>
+                </div>
+                <h2 class="fw-bold text-danger mb-2">403 - Acceso Denegado</h2>
+                <h5 class="text-muted mb-4">No tiene permisos suficientes para acceder a este recurso.</h5>
+                <div class="alert alert-warning text-start small mb-4">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>Seguridad en el Servidor:</strong> Esta ruta está estrictamente protegida mediante el atributo <code>[Authorize(Roles = "Administrador")]</code>. Aunque se intente navegar directamente por URL, el servidor rechaza la solicitud.
+                </div>
+                <div class="d-flex justify-content-center gap-2">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-house me-1"></i>Ir al Inicio
+                    </a>
+                    @if (!User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión con otra Cuenta
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

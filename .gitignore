@@ -1,0 +1,14 @@
+## .NET Core and Visual Studio GitIgnore
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.vs/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+appsettings.Development.json
+*.local.json
+.DS_Store
+Thumbs.db

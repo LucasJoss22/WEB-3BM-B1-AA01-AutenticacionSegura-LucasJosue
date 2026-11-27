@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AutenticacionSegura.Business/AutenticacionSegura.Business.csproj" />
+    <Project Path="src/AutenticacionSegura.Data/AutenticacionSegura.Data.csproj" />
+    <Project Path="src/AutenticacionSegura.Web/AutenticacionSegura.Web.csproj" />
+  </Folder>
+</Solution>
