@@ -67,5 +67,27 @@ public static class DbInitializer
                 await userManager.AddToRoleAsync(clientUser, RoleCliente);
             }
         }
+
+        // 4. Crear cuenta del estudiante para pruebas inmediatas de correo real
+        const string personalEmail = "lucas.josue.uelch@gmail.com";
+        var personalUser = await userManager.FindByEmailAsync(personalEmail);
+        if (personalUser == null)
+        {
+            personalUser = new ApplicationUser
+            {
+                UserName = personalEmail,
+                Email = personalEmail,
+                NombreCompleto = "Josué Lucas",
+                EmailConfirmed = true,
+                EstaActivo = true,
+                FechaRegistro = DateTime.UtcNow
+            };
+
+            var result = await userManager.CreateAsync(personalUser, "Cliente123*!");
+            if (result.Succeeded)
+            {
+                await userManager.AddToRoleAsync(personalUser, RoleCliente);
+            }
+        }
     }
 }
