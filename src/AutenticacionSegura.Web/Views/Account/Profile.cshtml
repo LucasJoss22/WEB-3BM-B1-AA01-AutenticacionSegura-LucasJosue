@@ -3,41 +3,40 @@
     ViewData["Title"] = "Mi Perfil";
 }
 
-<div class="row justify-content-center py-4">
-    <div class="col-md-7">
-        <div class="card bg-white shadow-sm border rounded">
-            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
-                <h5 class="mb-0 fw-bold text-dark"><i class="bi bi-person me-2"></i>Mi Perfil de Usuario</h5>
-                <div>
-                    @foreach (var role in Model.Roles)
-                    {
-                        <span class="badge @(role == "Administrador" ? "bg-danger" : "bg-primary")">@role</span>
-                    }
-                </div>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Mi Perfil</h5>
             </div>
-            <div class="card-body p-4">
-                <div class="row mb-3">
-                    <div class="col-sm-4 text-secondary small fw-semibold">Nombre Completo:</div>
-                    <div class="col-sm-8 text-dark fw-bold">@Model.NombreCompleto</div>
-                </div>
+            <div class="card-body">
+                <table class="table table-bordered mb-3">
+                    <tr>
+                        <th class="w-35 bg-light">Nombre:</th>
+                        <td>@Model.NombreCompleto</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Correo:</th>
+                        <td>@Model.Email</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Rol:</th>
+                        <td>
+                            @foreach (var role in Model.Roles)
+                            {
+                                <span class="badge @(role == "Administrador" ? "bg-danger" : "bg-primary")">@role</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Fecha de Registro:</th>
+                        <td>@Model.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                </table>
 
-                <div class="row mb-3">
-                    <div class="col-sm-4 text-secondary small fw-semibold">Correo Electrónico:</div>
-                    <div class="col-sm-8 text-dark">@Model.Email</div>
-                </div>
-
-                <div class="row mb-3">
-                    <div class="col-sm-4 text-secondary small fw-semibold">Fecha de Registro:</div>
-                    <div class="col-sm-8 text-muted">@Model.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div>
-                </div>
-
-                <div class="mt-4 pt-3 border-top d-flex gap-2">
-                    <a asp-action="ChangePassword" class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-key me-1"></i>Cambiar Contraseña
-                    </a>
-                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">
-                        Volver al Inicio
-                    </a>
+                <div class="d-flex gap-2">
+                    <a asp-action="ChangePassword" class="btn btn-secondary btn-sm">Cambiar Contraseña</a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">Volver</a>
                 </div>
             </div>
         </div>

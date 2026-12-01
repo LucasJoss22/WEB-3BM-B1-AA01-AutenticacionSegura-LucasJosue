@@ -9,108 +9,48 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AutoServicio Cordillera</title>
+    <title>@ViewData["Title"] - Taller Automotriz</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <style>
-        body {
-            background-color: #f3f4f6;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #374151;
-        }
-        .navbar-main {
-            background-color: #1e3a5f;
-        }
-        .navbar-brand {
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-        .nav-link {
-            font-weight: 500;
-        }
-        .card {
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        }
-        .footer-main {
-            background-color: #ffffff;
-            border-top: 1px solid #e5e7eb;
-            color: #6b7280;
-        }
-    </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark navbar-main py-2 shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
             <div class="container">
-                <a class="navbar-brand d-flex align-items-center text-white" asp-controller="Home" asp-action="Index">
-                    <i class="bi bi-wrench-adjustable-circle me-2 text-warning fs-4"></i>
-                    <span>AutoServicio <span class="text-warning">Cordillera</span></span>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">Taller Automotriz</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="collapse navbar-collapse" id="navContent">
+                <div class="collapse navbar-collapse" id="navbarColor01">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link text-white-50" asp-controller="Home" asp-action="Index">Inicio</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Inicio</a>
                         </li>
                         @if (User.IsInRole(DbInitializer.RoleAdmin))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-warning" asp-controller="Admin" asp-action="Index">
-                                    <i class="bi bi-people me-1"></i> Administración de Usuarios
-                                </a>
+                                <a class="nav-link text-warning" asp-controller="Admin" asp-action="Index">Gestión de Usuarios</a>
                             </li>
                         }
                     </ul>
 
-                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <ul class="navbar-nav ms-auto">
                         @if (SignInManager.IsSignedIn(User))
                         {
                             var currentUser = await UserManager.GetUserAsync(User);
                             var isAdmin = User.IsInRole(DbInitializer.RoleAdmin);
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-white d-flex align-items-center" href="#" id="userMenu" role="button" data-bs-toggle="dropdown">
-                                    <i class="bi bi-person-circle fs-5 me-2"></i>
-                                    <span>@(currentUser?.NombreCompleto ?? User.Identity?.Name)</span>
-                                    <span class="badge ms-2 @(isAdmin ? "bg-danger" : "bg-primary")">
-                                        @(isAdmin ? "Admin" : "Cliente")
-                                    </span>
+                                <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @(currentUser?.NombreCompleto ?? User.Identity?.Name) (@(isAdmin ? "Admin" : "Cliente"))
                                 </a>
-                                <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userMenu">
-                                    <li>
-                                        <div class="dropdown-header text-muted small">
-                                            @User.Identity?.Name
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Account" asp-action="Profile">
-                                            <i class="bi bi-person me-2"></i> Mi Perfil
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">
-                                            <i class="bi bi-key me-2"></i> Cambiar Contraseña
-                                        </a>
-                                    </li>
-                                    @if (isAdmin)
-                                    {
-                                        <li><hr class="dropdown-divider"></li>
-                                        <li>
-                                            <a class="dropdown-item" asp-controller="Admin" asp-action="Index">
-                                                <i class="bi bi-shield-check me-2"></i> Gestión de Cuentas
-                                            </a>
-                                        </li>
-                                    }
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Mi Perfil</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">Cambiar Contraseña</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
                                         <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                                             @Html.AntiForgeryToken()
-                                            <button type="submit" class="dropdown-item text-danger">
-                                                <i class="bi bi-box-arrow-right me-2"></i> Cerrar Sesión
-                                            </button>
+                                            <button type="submit" class="dropdown-item text-danger">Cerrar Sesión</button>
                                         </form>
                                     </li>
                                 </ul>
@@ -119,14 +59,10 @@
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-white-50" asp-controller="Account" asp-action="Login">
-                                    Iniciar Sesión
-                                </a>
+                                <a class="nav-link text-white" asp-controller="Account" asp-action="Login">Iniciar Sesión</a>
                             </li>
-                            <li class="nav-item ms-lg-2">
-                                <a class="btn btn-warning btn-sm px-3 text-dark fw-bold" asp-controller="Account" asp-action="Register">
-                                    Registrarse
-                                </a>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="Account" asp-action="Register">Registrarse</a>
                             </li>
                         }
                     </ul>
@@ -135,42 +71,37 @@
         </nav>
     </header>
 
-    <div class="container my-4 flex-grow-1">
+    <div class="container flex-grow-1">
         @if (TempData["SuccessMessage"] != null)
         {
             <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="bi bi-check-circle me-1"></i> @TempData["SuccessMessage"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         }
         @if (TempData["ErrorMessage"] != null)
         {
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <i class="bi bi-exclamation-triangle me-1"></i> @TempData["ErrorMessage"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         }
         @if (TempData["InfoMessage"] != null)
         {
             <div class="alert alert-info alert-dismissible fade show" role="alert">
-                <i class="bi bi-info-circle me-1"></i> @TempData["InfoMessage"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                @TempData["InfoMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         }
 
-        <main role="main">
+        <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="footer-main py-3 mt-auto">
-        <div class="container d-flex flex-wrap justify-content-between align-items-center small">
-            <div>
-                <strong>AutoServicio Cordillera</strong> &copy; @DateTime.UtcNow.Year - Sistema de Mantenimiento Automotriz
-            </div>
-            <div class="text-muted">
-                Programación Web I &bull; AA01 - Módulo de Autenticación
-            </div>
+    <footer class="border-top footer text-muted py-3 mt-4 bg-light">
+        <div class="container text-center small">
+            &copy; @DateTime.UtcNow.Year - Taller Automotriz - Programación Web I
         </div>
     </footer>
 
